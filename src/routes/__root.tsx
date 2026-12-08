@@ -3,7 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Saboteur Workshop";
+const APP_NAME = "The Saboteur Central Mod Hub";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#111111" },
       {
         name: "description",
-        content: "Source listings and workshop notes for The Saboteur (2009).",
+        content: "Mods, tools, and tutorials for The Saboteur.",
       },
     ],
     links: [
@@ -29,7 +29,7 @@ export const Route = createRootRoute({
     ],
   }),
   component: () => (
-    <html lang="en" data-will="occupied" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

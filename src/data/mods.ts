@@ -1,7 +1,19 @@
 export type Lang = "Rust" | "Python" | "Lua" | "HTML";
 
+export const categories = [
+  "Animation", "Armour", "Bug Fixes", "Buildings", "Cheats and God Items",
+  "Clothing", "Collectibles", "Companions", "Environment",
+  "Gameplay Effects and Changes", "Hair and Face Models",
+  "Modders resources and tutorials", "Models and Textures", "NPC", "Overhauls",
+  "Patches", "Performance", "Perks", "Player Homes", "Quests and Adventures",
+  "Saved Games/Characters", "Sounds and Music", "User Interfaces", "Utilities",
+  "Vehicles", "Visuals and Graphics", "Weapons",
+] as const;
+export type Category = typeof categories[number];
+
 export type ModListing = {
   id: string;
+  category: Category;
   title: string;
   summary: string;
   detail: string;
@@ -16,11 +28,12 @@ export type ModListing = {
 export const listings: ModListing[] = [
   {
     id: "level-editor",
-    title: "saboteur-level-editor",
+    category: "Modders resources and tutorials",
+    title: "Saboteur Level Editor",
     summary:
-      "Experimental Rust level editor and asset workbench for The Saboteur (2009). Source-only release; no game assets.",
+      "Level editor and asset tools. Source release.",
     detail:
-      "A workbench for reading placement data, stream cells, and related formats so custom work can be laid out without guessing coordinates from meshes. It does not ship retail files.",
+      "Read placement data and stream cells to plan custom levels.",
     version: "source",
     lang: "Rust",
     license: "MIT",
@@ -29,11 +42,12 @@ export const listings: ModListing[] = [
   },
   {
     id: "sabse",
+    category: "Utilities",
     title: "SABSE",
     summary:
-      "Script extender for the live game. v1.0 wraps the retail Lua 5.1 runtime with a mod loader, command file, and a native plugin path.",
+      "Script extender with Lua mods and native plugins.",
     detail:
-      "Mods run on the game thread through a small Lua surface. Native plugins compile to a 32-bit DLL and stay off the disk-write path during ticks. This is the host for Tourism Mode and the planned sab_scout collector.",
+      "Loads Lua 5.1 scripts and 32-bit native plugins. Required by Paris Tourism Mode.",
     version: "1.0.0",
     lang: "Rust",
     license: "Workshop",
@@ -42,11 +56,12 @@ export const listings: ModListing[] = [
   },
   {
     id: "outfit",
+    category: "Clothing",
     title: "Sean-Outfit-Swap",
     summary:
-      "Sean’s disguises wear the soldier’s real uniform — tunic, collar, tie and gear — instead of a tinted stand-in.",
+      "Replaces Sean’s disguises with soldier uniforms.",
     detail:
-      "A Python pass that retargets disguise presentation so occupied-zone outfits read as the uniforms already in the game, including collar, tie, and kit.",
+      "Uses the game’s soldier tunics, collars, ties, and equipment.",
     version: "workshop",
     lang: "Python",
     license: "Other",
@@ -55,11 +70,12 @@ export const listings: ModListing[] = [
   },
   {
     id: "bodydrag",
+    category: "Gameplay Effects and Changes",
     title: "BodyDrag",
     summary:
-      "Body dragging for the GOG build. ASI plugin source, an installer, and the research notes that went with them.",
+      "Drag bodies. For the GOG version.",
     detail:
-      "Lets Sean haul a downed body instead of leaving it where it fell. Ships as plugin source plus install notes for the GOG executable, not a repacked game archive.",
+      "Includes ASI plugin source and installation notes.",
     version: "1",
     lang: "Rust",
     license: "MIT",
@@ -69,11 +85,12 @@ export const listings: ModListing[] = [
   },
   {
     id: "face",
+    category: "Modders resources and tutorials",
     title: "Face-Covering Investigation",
     summary:
-      "A short HTML write-up from 1 November 2026 on how face coverings sit on disguise and character presentation.",
+      "Research on face coverings and disguises.",
     detail:
-      "Research notes, not a gameplay patch. Kept as a readable page so later outfit and disguise work can point at the same observations.",
+      "Notes for outfit and disguise modders. Published 1 November 2026.",
     version: "2026-11-01",
     lang: "HTML",
     license: "Notes",
@@ -82,11 +99,12 @@ export const listings: ModListing[] = [
   },
   {
     id: "tourism",
+    category: "Cheats and God Items",
     title: "Paris Tourism Mode",
     summary:
-      "A SABSE mod that cycles Paris landmarks and sky-drops Sean, with vehicle refusal, landing detection, and a Belle recovery route.",
+      "Teleport between Paris landmarks. Requires SABSE.",
     detail:
-      "Commands walk a small stop list and use Object.Teleport with a temporary invincibility window. It does not call the save/load teleport path. Coordinates still need a live readback before the stops are treated as verified.",
+      "Includes temporary invincibility, landing detection, and a return to La Belle.",
     version: "v1",
     lang: "Lua",
     license: "Workshop",
@@ -96,11 +114,12 @@ export const listings: ModListing[] = [
   },
   {
     id: "scout",
+    category: "Utilities",
     title: "sab_scout",
     summary:
-      "Lean runtime telemetry for the level editor: position, yaw, interior changes, and frame hitches.",
+      "Planned telemetry tool for the level editor.",
     detail:
-      "Phase 1 only. Records when Sean moves, turns, crosses an interior, or the frame stalls. Output is newline JSON so a crash still leaves a readable log. Entity census and lighting stay out until the coordinate import is proven.",
+      "Designed to log position, rotation, interior changes, and frame stalls as JSON.",
     version: "phase 1",
     lang: "Rust",
     license: "Workshop",
