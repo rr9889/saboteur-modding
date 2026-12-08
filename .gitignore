@@ -1,0 +1,15 @@
+node_modules/
+.node_modules.lock
+.tanstack/
+.vercel/
+.output/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.grok/status
+.grok/og-pending
+.DS_Store
+Thumbs.db
