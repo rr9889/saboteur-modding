@@ -5,32 +5,36 @@
       "width": 1280,
       "height": 800,
       "status": 200,
-      "title": "Saboteur Workshop",
+      "title": "The Saboteur Central Mod Hub",
       "hasCanvas": false,
-      "bodyTextLen": 1867,
-      "bodyTextHash": "c0107d1c02bb97be307bc56a35bef9b6ad471851914f708009f94631ff380056",
-      "bodyTextPrefix": "THE SABOTEUR · 2009 OCCUPIED LIBERATED WORKSHOP Source listings ",
+      "bodyTextLen": 1198,
+      "bodyTextHash": "f98e6a316b14b37d18cdfb252328e87037eb5be2c56d0b7eaf2ec17ab42e64ee",
+      "bodyTextPrefix": "THE SABOTEUR CENTRAL MOD HUB CATEGORIES All mods (7) Animation (",
       "horizontalOverflow": false,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "pageErrors": [],
-      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+      "screenshot": "C:\\Users\\Admin\\Downloads\\Saboteur Workshop\\screenshots\\app-builder-preview.png"
     },
     "mobile": {
       "width": 390,
       "height": 844,
       "status": 200,
-      "title": "Saboteur Workshop",
+      "title": "The Saboteur Central Mod Hub",
       "hasCanvas": false,
-      "bodyTextLen": 1867,
-      "bodyTextHash": "c0107d1c02bb97be307bc56a35bef9b6ad471851914f708009f94631ff380056",
-      "bodyTextPrefix": "THE SABOTEUR · 2009 OCCUPIED LIBERATED WORKSHOP Source listings ",
+      "bodyTextLen": 1198,
+      "bodyTextHash": "f98e6a316b14b37d18cdfb252328e87037eb5be2c56d0b7eaf2ec17ab42e64ee",
+      "bodyTextPrefix": "THE SABOTEUR CENTRAL MOD HUB CATEGORIES All mods (7) Animation (",
       "horizontalOverflow": false,
       "consoleErrors": [],
       "pageErrors": [],
-      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+      "screenshot": "C:\\Users\\Admin\\Downloads\\Saboteur Workshop\\screenshots\\app-builder-preview-mobile.png"
     }
   },
-  "brandWarnings": [],
+  "brandWarnings": [
+    "BRAND NOTE: no custom public/og.jpg — the platform will serve the og.grok.me placeholder. Custom cards are the default for games of every kind (DOM board/word games included), whimsical apps, creative tools, and brand-forward pages — only plain utilities (converters, CRUD trackers, admin dashboards) keep the placeholder. If this app is not a plain utility, finish the brand-asset pass per C:\\Users\\Admin\\Downloads\\Saboteur Workshop\\.grok\\skills\\og\\SKILL.md."
+  ],
   "authWarnings": [],
-  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+  "verdictFile": "C:\\Users\\Admin\\Downloads\\Saboteur Workshop\\screenshots\\app-builder-preview.json"
 }
