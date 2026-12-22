@@ -13,3 +13,4 @@ coverage/
 .grok/og-pending
 .DS_Store
 Thumbs.db
+dist-pages/

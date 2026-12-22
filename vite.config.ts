@@ -145,7 +145,14 @@ function authPopupPlugin(): Plugin {
 // `0.0.0.0:8080` is the live-preview contract — don't change host/port.
 // The dev server starts once `src/router.tsx` and `src/routes/` exist — see
 // AGENTS.md § "First scaffold".
+// GitHub Pages build (`npm run build:pages`): the site is one static page, so it is prerendered to
+// plain files under the repository's Pages path. The Vercel build below is unchanged.
+const PAGES = process.env.GH_PAGES === "1";
+// Set by scripts/export-pages.mjs from the repository name (https://<user>.github.io/<repo>/).
+const PAGES_BASE = process.env.PAGES_BASE ?? "/saboteur-modding/";
+
 export default defineConfig(({ command, isPreview }) => ({
+  base: PAGES ? PAGES_BASE : "/",
   server: {
     host: "0.0.0.0",
     port: 8080,
@@ -166,15 +173,17 @@ export default defineConfig(({ command, isPreview }) => ({
     // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
     grokPwaPlugin(),
     tailwindcss(),
-    tanstackStart(),
+    tanstackStart(
+      PAGES ? { router: { basepath: PAGES_BASE } } : {},
+    ),
     ...(command === "build" || isPreview
       ? [
           nitro({
-            preset: "vercel",
+            preset: PAGES ? "node-server" : "vercel",
             // Auto-registers server/middleware/* (the PWA install page +
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
-            serverDir: "./server",
+            serverDir: PAGES ? false : "./server",
           }),
         ]
       : []),
