@@ -3,7 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "The Saboteur Central Mod Hub";
+const APP_NAME = "Saboteur Modding";
 // "/" on Vercel; "/saboteur-modding-site/" in the GitHub Pages build (static: no server-made manifest).
 const BASE = import.meta.env.BASE_URL;
 const STATIC_PAGES = BASE !== "/";
