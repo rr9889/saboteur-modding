@@ -31,7 +31,11 @@ function Home() {
   // Details window <-> the URL hash, so an open window can be shared as a link.
   const [openId, setOpenId] = useState<string | null>(null);
   useEffect(() => {
-    const sync = () => setOpenId(listingFromHash(window.location.hash)?.id ?? null);
+    const sync = () => {
+      const request = isRequestHash(window.location.hash);
+      setRequestOpen(request);
+      setOpenId(request ? null : listingFromHash(window.location.hash)?.id ?? null);
+    };
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
@@ -45,6 +49,15 @@ function Home() {
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
   };
   const openItem = listings.find((item) => item.id === openId);
+  const openRequest = () => {
+    setOpenId(null);
+    setRequestOpen(true);
+    window.history.replaceState(null, "", `#${REQUEST_HASH}`);
+  };
+  const closeRequest = () => {
+    setRequestOpen(false);
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  };
   const [locale, setLocale] = useState<Locale>("en");
   const t = ui[locale];
   // Remember the language between visits (the static page always starts in English).
@@ -84,7 +97,7 @@ function Home() {
     <div className="hub-page min-h-screen text-fg">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between gap-4">
-          <button type="button" onClick={() => setRequestOpen(true)} className="request-button">
+          <button type="button" onClick={openRequest} className="request-button">
             <img src={`${BASE}art/mail.webp`} alt="" aria-hidden="true" className="request-icon" />
             <span className={`locale-fade ${fading ? "is-fading" : ""}`}>{t.request}</span>
           </button>
@@ -100,7 +113,7 @@ function Home() {
         </div>
         {/* Loads the Cyrillic letters of both fonts up front, so switching to RU does not swap fonts mid-view. */}
         <span aria-hidden="true" className="font-warm">Жж <span className="font-display">Жж</span></span>
-        {requestOpen && <RequestForm locale={locale} onClose={() => setRequestOpen(false)} />}
+        {requestOpen && <RequestForm locale={locale} onClose={closeRequest} />}
         {openItem && <ModDetails item={openItem} locale={locale} onClose={closeDetails}
           downloads={<Downloads item={openItem} locale={locale} />} />}
         <div className={`locale-fade ${fading ? "is-fading" : ""}`}>
@@ -170,6 +183,12 @@ function Downloads({ item, locale }: { item: ModListing; locale: Locale }) {
       {item.steam && <DownloadButton store="Steam" download={item.steam} locale={locale} />}
     </>
   );
+}
+
+/** "#requestamod" opens the Request a Mod window (also "#request-a-mod", any case). */
+const REQUEST_HASH = "requestamod";
+function isRequestHash(hash: string) {
+  return hash.replace(/^#/, "").toLowerCase().replace(/[^a-z]/g, "") === REQUEST_HASH;
 }
 
 /** "#knowledge-base", or the title as typed ("#Reverse-Engineering Knowledge Base & MCP Server"). */
