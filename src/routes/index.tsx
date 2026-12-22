@@ -35,9 +35,16 @@ function Home() {
     if (saved === "ru") setLocale("ru");
   }, []);
   useEffect(() => { document.documentElement.lang = locale; }, [locale]);
+  // Fade the page out, swap the language, fade back in: no jump while the text changes.
+  const [fading, setFading] = useState(false);
   const chooseLocale = (code: Locale) => {
-    setLocale(code);
+    if (code === locale) return;
     window.localStorage.setItem("locale", code);
+    setFading(true);
+    window.setTimeout(() => {
+      setLocale(code);
+      requestAnimationFrame(() => setFading(false));
+    }, 160);
   };
   const label = (name: Category | "All mods") => (name === "All mods" ? t.allMods : categoryName(name, locale));
   const counts = useMemo(() => Object.fromEntries(categories.map((name) => [
@@ -61,18 +68,22 @@ function Home() {
         <div className="mb-6 flex items-center justify-between gap-4">
           <button type="button" onClick={() => setRequestOpen(true)} className="request-button">
             <Plus className="size-4" aria-hidden />
-            {t.request}
+            <span className={`locale-fade ${fading ? "is-fading" : ""}`}>{t.request}</span>
           </button>
           <div role="group" aria-label={t.language} className="lang-switch">
             {(["ru", "en"] as const).map((code) => (
               <button key={code} type="button" aria-pressed={locale === code} onClick={() => chooseLocale(code)}
                 lang={code} className={locale === code ? "lang-active" : ""}>
-                {code === "ru" ? "RU" : "ENG"}
+                <img src={`${BASE}art/flag-${code}.webp`} alt="" aria-hidden="true" className="lang-flag" />
+                <span>{code === "ru" ? "RU" : "ENG"}</span>
               </button>
             ))}
           </div>
         </div>
+        {/* Loads the Cyrillic letters of both fonts up front, so switching to RU does not swap fonts mid-view. */}
+        <span aria-hidden="true" className="font-warm">Жж <span className="font-display">Жж</span></span>
         {requestOpen && <RequestForm locale={locale} onClose={() => setRequestOpen(false)} />}
+        <div className={`locale-fade ${fading ? "is-fading" : ""}`}>
         <header className="hub-header mb-8">
           <h1 className="hub-title">
             <img src={`${BASE}art/logo.webp`} alt="The Saboteur" className="hub-logo" />
@@ -121,6 +132,7 @@ function Home() {
                 : <p className="border border-border bg-surface p-6 text-muted">{t.noMods}</p>}
             </div>
           </main>
+        </div>
         </div>
       </div>
       <footer className="hub-footer" aria-hidden="true">

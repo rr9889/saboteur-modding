@@ -118,10 +118,17 @@ h2 .category-icon { width: 2.25rem; height: 2.25rem; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+.request-button { min-width: 13rem; justify-content: center; }
+.locale-fade { transition: opacity 160ms ease; }
+.locale-fade.is-fading { opacity: 0; }
+.font-warm { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.lang-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; }
+.lang-flag { width: 1.6rem; height: auto; border-radius: 1px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.6); opacity: 0.75; transition: opacity 160ms ease; }
+.lang-switch button:hover .lang-flag, .lang-switch .lang-active .lang-flag { opacity: 1; }
 .request-button:hover { background: var(--color-accent-bright); }
 .lang-switch { display: inline-flex; border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
 .lang-switch button {
-  min-width: 52px;
+  min-width: 5.5rem;
   min-height: 44px;
   padding: 0 0.85rem;
   font-family: var(--font-display);
@@ -130,7 +137,7 @@ h2 .category-icon { width: 2.25rem; height: 2.25rem; }
 }
 .lang-switch button + button { border-left: 1px solid var(--color-border); }
 .lang-switch button:hover { color: var(--color-fg); }
-.lang-switch .lang-active { background: var(--color-fg); color: var(--color-bg); }
+.lang-switch .lang-active, .lang-switch .lang-active:hover { background: var(--color-fg); color: var(--color-bg); }
 .modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem; background: rgb(0 0 0 / 0.75); }
 .modal-panel {
   width: 100%;
