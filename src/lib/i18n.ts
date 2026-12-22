@@ -72,6 +72,7 @@ const missingRu: Record<string, string> = {
   "Not released yet": "Ещё не выпущен",
   "Not tested on Steam": "Не проверен в Steam",
   "GOG only for now": "Пока только GOG",
+  "Steam only": "Только Steam",
 };
 
 export function missingText(text: string, locale: Locale) {
@@ -88,6 +89,7 @@ export const listingRu: Record<string, { summary: string; imageAlt?: string }> =
     summary: "Быстрый запуск: анимированный логотип, пока не будет готово живое 3D-главное меню, около 6 секунд вместо 24.",
     imageAlt: "Логотип The Saboteur во время запуска игры",
   },
+  "steam-modding-base": { summary: "Базовые файлы для моддинга Steam-версии игры (zip 136 МБ на Google Диске)." },
   "level-editor": { summary: "Редактор уровней и инструменты для ресурсов. Выпуск в исходниках." },
   sabse: { summary: "Расширитель скриптов с поддержкой Lua-модов и нативных плагинов." },
   outfit: {
