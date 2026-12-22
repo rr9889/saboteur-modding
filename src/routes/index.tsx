@@ -28,6 +28,23 @@ function Home() {
   const [category, setCategory] = useState<Category | "All mods">("All mods");
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [requestOpen, setRequestOpen] = useState(false);
+  // Details window <-> the URL hash, so an open window can be shared as a link.
+  const [openId, setOpenId] = useState<string | null>(null);
+  useEffect(() => {
+    const sync = () => setOpenId(listingFromHash(window.location.hash)?.id ?? null);
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  const openDetails = (id: string) => {
+    setOpenId(id);
+    window.history.replaceState(null, "", `#${id}`);
+  };
+  const closeDetails = () => {
+    setOpenId(null);
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  };
+  const openItem = listings.find((item) => item.id === openId);
   const [locale, setLocale] = useState<Locale>("en");
   const t = ui[locale];
   // Remember the language between visits (the static page always starts in English).
@@ -84,6 +101,8 @@ function Home() {
         {/* Loads the Cyrillic letters of both fonts up front, so switching to RU does not swap fonts mid-view. */}
         <span aria-hidden="true" className="font-warm">Жж <span className="font-display">Жж</span></span>
         {requestOpen && <RequestForm locale={locale} onClose={() => setRequestOpen(false)} />}
+        {openItem && <ModDetails item={openItem} locale={locale} onClose={closeDetails}
+          downloads={<Downloads item={openItem} locale={locale} />} />}
         <div className={`locale-fade ${fading ? "is-fading" : ""}`}>
         <header className="hub-header mb-8">
           <h1 className="hub-title">
@@ -129,7 +148,7 @@ function Home() {
               <span aria-live="polite" className="text-sm text-muted">{t.modCount(shown.length)}</span>
             </div>
             <div className="card-grid">
-              {shown.length ? shown.map((item) => <ListingCard key={item.id} item={item} locale={locale} />)
+              {shown.length ? shown.map((item) => <ListingCard key={item.id} item={item} locale={locale} onOpen={() => openDetails(item.id)} />)
                 : <p className="border border-border bg-surface p-6 text-muted">{t.noMods}</p>}
             </div>
           </main>
@@ -153,31 +172,34 @@ function Downloads({ item, locale }: { item: ModListing; locale: Locale }) {
   );
 }
 
-function ListingCard({ item, locale }: { item: ModListing; locale: Locale }) {
-  const [open, setOpen] = useState(false);
+/** "#knowledge-base", or the title as typed ("#Reverse-Engineering Knowledge Base & MCP Server"). */
+function listingFromHash(hash: string) {
+  let key = hash.replace(/^#/, "");
+  try { key = decodeURIComponent(key); } catch { /* keep as typed */ }
+  const slug = (text: string) => text.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "");
+  if (!key) return undefined;
+  return listings.find((item) => item.id === key)
+    ?? listings.find((item) => slug(item.title) === slug(key) || slug(item.id) === slug(key));
+}
+
+function ListingCard({ item, locale, onOpen }: { item: ModListing; locale: Locale; onOpen: () => void }) {
   const ru = locale === "ru" ? listingRu[item.id] : undefined;
   const summary = ru?.summary ?? item.summary;
   return (
     <article className="mod-card"
-      onClick={(event) => { if (!(event.target as HTMLElement).closest("a, button, [aria-disabled]")) setOpen(true); }}>
+      onClick={(event) => { if (!(event.target as HTMLElement).closest("a, button, [aria-disabled]")) onOpen(); }}>
       <div className="mod-preview mod-preview-empty" aria-hidden="true" />
       <div className="flex flex-1 flex-col p-5">
         <p className="mb-1 flex items-center gap-2 text-sm text-khaki"><CategoryIcon name={item.category} />{categoryName(item.category, locale)}</p>
         <h3 className="font-display text-2xl font-medium">
-          <button type="button" className="card-title-button" onClick={() => setOpen(true)} aria-haspopup="dialog">{item.title}</button>
+          <a href={`#${item.id}`} className="card-title-button" aria-haspopup="dialog"
+            onClick={(event) => { event.preventDefault(); onOpen(); }}>{item.title}</a>
         </h3>
         <p className="mt-3 text-muted">{summary}</p>
         <div className="mt-auto flex flex-wrap gap-3 pt-5">
           <Downloads item={item} locale={locale} />
         </div>
       </div>
-      {open && (
-        // Keep clicks inside the window from reaching the card underneath.
-        <div onClick={(event) => event.stopPropagation()} className="cursor-auto">
-          <ModDetails item={item} locale={locale} onClose={() => setOpen(false)}
-            downloads={<Downloads item={item} locale={locale} />} />
-        </div>
-      )}
     </article>
   );
 }

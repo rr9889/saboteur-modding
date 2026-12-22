@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, GitBranch, X } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, GitBranch, Link as LinkIcon, X } from "lucide-react";
 import type { ModListing } from "@/data/mods";
 import { categoryName, listingRu, type Locale } from "@/lib/i18n";
 
@@ -10,13 +10,13 @@ const text = {
     close: "Close", author: "Author", released: "Released", version: "Version", works: "Works with",
     language: "Language", licence: "Licence", size: "Download size", requires: "Requires",
     history: "Version history", commits: (n: number) => `${n} ${n === 1 ? "commit" : "commits"}`,
-    source: "Source code", prev: "Previous", next: "Next", slide: (i: number, n: number) => `${i} of ${n}`,
+    source: "Source code", copy: "Copy link", copied: "Link copied", prev: "Previous", next: "Next", slide: (i: number, n: number) => `${i} of ${n}`,
   },
   ru: {
     close: "Закрыть", author: "Автор", released: "Выпуск", version: "Версия", works: "Работает с",
     language: "Язык", licence: "Лицензия", size: "Размер", requires: "Требуется",
     history: "История версий", commits: (n: number) => `${n} коммит${n % 10 === 1 && n % 100 !== 11 ? "" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "а" : "ов"}`,
-    source: "Исходный код", prev: "Назад", next: "Вперёд", slide: (i: number, n: number) => `${i} из ${n}`,
+    source: "Исходный код", copy: "Копировать ссылку", copied: "Ссылка скопирована", prev: "Назад", next: "Вперёд", slide: (i: number, n: number) => `${i} из ${n}`,
   },
 } as const;
 
@@ -36,6 +36,13 @@ export function ModDetails({ item, locale, onClose, downloads }: {
   const t = text[locale];
   const closeRef = useRef<HTMLButtonElement>(null);
   const [slide, setSlide] = useState(0);
+  const [copied, setCopied] = useState(false);
+  const copyLink = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#${item.id}`;
+    try { await navigator.clipboard.writeText(url); } catch { window.prompt(t.copy, url); return; }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  };
   const media = item.media ?? [];
   const summary = (locale === "ru" ? listingRu[item.id]?.summary : undefined) ?? item.summary;
   const first = item.releases?.[item.releases.length - 1];
@@ -92,7 +99,14 @@ export function ModDetails({ item, locale, onClose, downloads }: {
         </div>
         <div className="p-5">
           <p className="text-sm text-khaki">{categoryName(item.category, locale)}</p>
-          <h2 id="details-title" className="font-display text-2xl font-medium">{item.title}</h2>
+          <div className="flex items-start justify-between gap-3">
+            <h2 id="details-title" className="font-display text-2xl font-medium">{item.title}</h2>
+            <button type="button" onClick={copyLink} className="details-copy" aria-live="polite"
+              title={copied ? t.copied : t.copy} aria-label={copied ? t.copied : t.copy}>
+              {copied ? <Check className="size-4" aria-hidden /> : <LinkIcon className="size-4" aria-hidden />}
+              <span>{copied ? t.copied : t.copy}</span>
+            </button>
+          </div>
           <p className="mt-2 text-muted">{summary}</p>
           <div className="mt-4 flex flex-wrap gap-3">{downloads}</div>
           <dl className="details-specs">

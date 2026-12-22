@@ -270,3 +270,5 @@ img.category-icon[src$="fleur.webp"] { filter: drop-shadow(0 0 6px rgb(208 22 22
 .details-releases li:first-child { border-left-color: var(--color-accent); }
 .details-releases code { font-family: ui-monospace, Consolas, monospace; color: var(--color-khaki); }
 .details-releases span { color: var(--color-muted); }
+.details-copy { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.35rem; min-height: 36px; padding: 0.3rem 0.7rem; border: 1px solid var(--color-border); border-radius: var(--radius); font-size: 0.8rem; color: var(--color-muted); }
+.details-copy:hover { color: var(--color-fg); border-color: var(--color-accent); }
