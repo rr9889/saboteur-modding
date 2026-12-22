@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { X } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 
 // The site is static (GitHub Pages), so a relay service delivers requests by email.
@@ -127,7 +126,7 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
         <div className="flex items-start justify-between gap-4">
           <h2 id="request-title" className="font-display text-2xl uppercase">{t.title}</h2>
           <button type="button" onClick={onClose} aria-label={t.close} className="paper-close grid size-11 place-items-center">
-            <X className="size-5" aria-hidden />
+            <img src={`${import.meta.env.BASE_URL}art/close-x.webp`} alt="" aria-hidden="true" className="paper-close-x" />
           </button>
         </div>
         {state === "sent" || state === "mailed" ? (

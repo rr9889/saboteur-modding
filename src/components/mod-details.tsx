@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, ChevronLeft, ChevronRight, GitBranch, Link as LinkIcon, X } from "lucide-react";
+import { Check, GitBranch, Link as LinkIcon, X } from "lucide-react";
 import type { ModListing } from "@/data/mods";
 import { categoryName, listingRu, type Locale } from "@/lib/i18n";
 
@@ -84,9 +84,9 @@ export function ModDetails({ item, locale, onClose, downloads }: {
           {media.length > 1 && (
             <>
               <button type="button" className="media-nav media-prev" aria-label={t.prev}
-                onClick={() => setSlide((slide - 1 + media.length) % media.length)}><ChevronLeft className="size-5" /></button>
+                onClick={() => setSlide((slide - 1 + media.length) % media.length)}><img src={`${BASE}art/arrow-left.webp`} alt="" aria-hidden="true" /></button>
               <button type="button" className="media-nav media-next" aria-label={t.next}
-                onClick={() => setSlide((slide + 1) % media.length)}><ChevronRight className="size-5" /></button>
+                onClick={() => setSlide((slide + 1) % media.length)}><img src={`${BASE}art/arrow-right.webp`} alt="" aria-hidden="true" /></button>
               <div className="media-dots" aria-label={t.slide(slide + 1, media.length)}>
                 {media.map((m, i) => (
                   <button key={m.src} type="button" aria-label={t.slide(i + 1, media.length)} aria-current={i === slide}

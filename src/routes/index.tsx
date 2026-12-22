@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, Download as DownloadIcon, Plus, Search } from "lucide-react";
+import { ChevronDown, Download as DownloadIcon, Search } from "lucide-react";
 import { categories, listings, type Category, type Download, type ModListing } from "@/data/mods";
 import { categoryName, listingRu, missingText, ui, type Locale } from "@/lib/i18n";
 import { RequestForm } from "@/components/request-form";
@@ -85,7 +85,7 @@ function Home() {
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between gap-4">
           <button type="button" onClick={() => setRequestOpen(true)} className="request-button">
-            <Plus className="size-4" aria-hidden />
+            <img src={`${BASE}art/mail.webp`} alt="" aria-hidden="true" className="request-icon" />
             <span className={`locale-fade ${fading ? "is-fading" : ""}`}>{t.request}</span>
           </button>
           <div role="group" aria-label={t.language} className="lang-switch">
@@ -204,20 +204,26 @@ function ListingCard({ item, locale, onOpen }: { item: ModListing; locale: Local
   );
 }
 
+const storeLogo: Record<string, string> = { GOG: "gog.webp", Steam: "steam.svg" };
+
 function DownloadButton({ store, download, locale }: { store: string; download: Download; locale: Locale }) {
-  // Available: red. Not available: greyed out.
+  // Available: red. Not available: greyed out with the game's padlock.
+  const logo = storeLogo[store];
+  const mark = logo ? <img src={`${BASE}art/${logo}`} alt="" aria-hidden="true" className="store-logo" /> : null;
   if ("url" in download) {
     return (
       <a href={download.url} className="dl-button dl-primary" target="_blank" rel="noopener noreferrer">
-        <DownloadIcon className="size-4" aria-hidden />
+        {mark ?? <DownloadIcon className="size-4" aria-hidden />}
         {store}
+        {mark && <DownloadIcon className="size-4 opacity-80" aria-hidden />}
       </a>
     );
   }
   return (
     <span className="dl-button dl-disabled" aria-disabled="true" title={missingText(download.missing, locale)}>
-      <DownloadIcon className="size-4" aria-hidden />
+      {mark}
       {store}
+      <img src={`${BASE}art/lock.webp`} alt="" aria-hidden="true" className="lock-icon" />
     </span>
   );
 }

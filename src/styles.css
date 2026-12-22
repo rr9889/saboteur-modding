@@ -294,7 +294,7 @@ img.category-icon[src$="fleur.webp"] { filter: drop-shadow(0 0 6px rgb(208 22 22
   box-shadow: 0 18px 50px rgb(0 0 0 / 0.7);
 }
 .paper-panel::after {
-  content: ""; position: absolute; top: 1.1rem; right: 3.6rem; width: 5.5rem; height: 3.2rem; pointer-events: none;
+  content: ""; position: absolute; top: 1.1rem; right: 5.4rem; width: 5.5rem; height: 3.2rem; pointer-events: none;
   background: url("/art/kiss.webp") center / contain no-repeat; transform: rotate(-12deg); opacity: 0.85;
 }
 .paper-panel h2 { color: #1b1209; }
@@ -314,3 +314,12 @@ img.category-icon[src$="fleur.webp"] { filter: drop-shadow(0 0 6px rgb(208 22 22
 /* Empty search: the game's red alert mark. */
 .no-mods { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-muted); }
 .no-mods img { width: 2rem; height: auto; }
+/* Game icons where they mean the same thing. */
+.request-icon { width: 1.6rem; height: auto; margin: -0.3rem 0; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.5)); }
+.lock-icon { width: 0.9rem; height: auto; opacity: 0.6; filter: grayscale(1); }
+.paper-close-x { width: 1.7rem; height: auto; transition: transform 160ms ease; }
+.paper-close:hover .paper-close-x { transform: scale(1.12) rotate(-6deg); }
+.media-nav img { width: 1.6rem; height: auto; }
+.media-nav { background: rgb(0 0 0 / 0.35); }
+.store-logo { width: 1.15rem; height: 1.15rem; object-fit: contain; }
+.dl-disabled .store-logo { opacity: 0.35; }
