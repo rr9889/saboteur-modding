@@ -316,7 +316,7 @@ img.category-icon[src$="fleur.webp"] { filter: drop-shadow(0 0 6px rgb(208 22 22
 .no-mods { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-muted); }
 .no-mods img { width: 2rem; height: auto; }
 /* Game icons where they mean the same thing. */
-.request-icon { width: 1.6rem; height: auto; margin: -0.3rem 0; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.5)); }
+.request-icon { width: 1.85rem; height: auto; margin: -0.3rem 0; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.5)); }
 .lock-icon { width: 0.9rem; height: auto; opacity: 0.6; filter: grayscale(1); }
 .paper-close-x { width: 1.7rem; height: auto; transition: transform 160ms ease; }
 .paper-close:hover .paper-close-x { transform: scale(1.12) rotate(-6deg); }
