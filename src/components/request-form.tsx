@@ -7,6 +7,8 @@ import type { Locale } from "@/lib/i18n";
 // Without a key, or if the relay fails, Send opens the visitor's email app with the request filled in.
 const REQUEST_EMAIL = "reeserayven98@gmail.com";
 const WEB3FORMS_KEY = "";
+// FormSubmit alias for REQUEST_EMAIL (from its activation email), so the address is not used as the endpoint.
+const FORMSUBMIT_ALIAS = "a819b082882b2fbcad4441b189991e6c";
 const ENDPOINT = "https://api.web3forms.com/submit";
 
 const text = {
@@ -79,7 +81,7 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
     if (!WEB3FORMS_KEY) {
       // FormSubmit: no key needed; the first request sends REQUEST_EMAIL a one-time activation link.
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${REQUEST_EMAIL}`, {
+        const res = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_ALIAS}`, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           signal: AbortSignal.timeout(12000),
