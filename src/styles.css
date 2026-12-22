@@ -42,7 +42,55 @@
 }
 
 .hub-layout { display: grid; gap: 2rem; align-items: start; }
-.hub-header { border-bottom: 3px solid var(--color-accent); }
+/* Page: the black fleur-de-lis damask, darkened so text stays readable. */
+.hub-page {
+  background:
+    linear-gradient(rgb(10 10 10 / 0.72), rgb(10 10 10 / 0.86)),
+    url("/art/damask.webp") center top / 420px repeat;
+}
+/* Header: the logo over the game's red loading-screen art. */
+.hub-header {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 1.5rem 1.75rem;
+  border: 1px solid var(--color-border);
+  border-bottom: 3px solid var(--color-accent);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(90deg, #0a0a0a 0%, rgb(10 10 10 / 0.92) 30%, rgb(10 10 10 / 0.25) 70%, rgb(10 10 10 / 0.55) 100%),
+    url("/art/hero1.webp") right center / auto 100% no-repeat,
+    #000;
+  min-height: 15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.hub-title { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; margin: 0; }
+.hub-logo { width: min(22rem, 70vw); height: auto; filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.8)); }
+.hub-title > span {
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: var(--color-accent-bright);
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.9);
+  padding-left: 0.2rem;
+}
+.hub-subtitle { margin-top: 0.75rem; max-width: 34rem; color: var(--color-fg); opacity: 0.85; text-shadow: 0 1px 4px #000; }
+.category-icon { width: 1.75rem; height: 1.75rem; flex-shrink: 0; object-fit: contain; }
+h2 .category-icon { width: 2.25rem; height: 2.25rem; }
+/* Footer: a strip of the in-game Paris map with the resistance fleur. */
+.hub-footer {
+  margin-top: 3rem;
+  height: 9rem;
+  display: grid;
+  place-items: center;
+  border-top: 3px solid var(--color-accent);
+  background:
+    linear-gradient(rgb(10 10 10 / 0.55), rgb(10 10 10 / 0.8)),
+    url("/art/map.webp") center 40% / cover no-repeat;
+}
+.hub-footer-fleur { height: 5.5rem; width: auto; opacity: 0.9; filter: drop-shadow(0 0 12px rgb(208 22 22 / 0.45)); }
 .category-toggle {
   display: flex;
   width: 100%;
@@ -183,3 +231,4 @@
     transition: none !important;
   }
 }
+img.category-icon[src$="fleur.webp"] { filter: drop-shadow(0 0 6px rgb(208 22 22 / 0.7)) brightness(1.6); }

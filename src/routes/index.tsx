@@ -9,6 +9,19 @@ export const Route = createFileRoute("/")({ component: Home });
 
 const BASE = import.meta.env.BASE_URL;
 
+// Game icons (sabotage supplies) shown beside each category.
+const categoryIcon: Record<Category, string> = {
+  "Gameplay & Overhauls": "gameplay", "Cheats & Saves": "cheats", "Weapons & Combat": "weapons",
+  "Characters & Clothing": "characters", "World & Environment": "world", Vehicles: "vehicles",
+  "Visuals & Graphics": "visuals", Audio: "audio", Interface: "interface",
+  "Fixes & Performance": "fixes", "Tools & Resources": "tools",
+};
+
+function CategoryIcon({ name }: { name: Category | "All mods" }) {
+  const src = name === "All mods" ? `${BASE}art/fleur.webp` : `${BASE}art/icons/${categoryIcon[name]}.webp`;
+  return <img src={src} alt="" aria-hidden="true" className="category-icon" />;
+}
+
 function Home() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | "All mods">("All mods");
@@ -43,7 +56,7 @@ function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
+    <div className="hub-page min-h-screen text-fg">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between gap-4">
           <button type="button" onClick={() => setRequestOpen(true)} className="request-button">
@@ -60,11 +73,12 @@ function Home() {
           </div>
         </div>
         {requestOpen && <RequestForm locale={locale} onClose={() => setRequestOpen(false)} />}
-        <header className="hub-header mb-8 pb-6">
-          <h1 className="font-display text-4xl leading-tight font-semibold uppercase sm:text-5xl">
-            Saboteur <span className="text-accent-bright">Modding</span>
+        <header className="hub-header mb-8">
+          <h1 className="hub-title">
+            <img src={`${BASE}art/logo.webp`} alt="The Saboteur" className="hub-logo" />
+            <span className="font-display uppercase">Modding</span>
           </h1>
-          <p className="mt-2 text-muted">{t.subtitle}</p>
+          <p className="hub-subtitle">{t.subtitle}</p>
         </header>
         <div className="hub-layout">
           <aside aria-label="Mod categories">
@@ -83,7 +97,7 @@ function Home() {
                   <button key={name} type="button" aria-pressed={category === name}
                     onClick={() => pick(name)}
                     className={`category-button ${category === name ? "category-active" : ""}`}>
-                    <span>{label(name)}</span>
+                    <span className="flex items-center gap-2"><CategoryIcon name={name} />{label(name)}</span>
                     <span className="shrink-0 text-muted">({name === "All mods" ? listings.length : counts[name]})</span>
                   </button>
                 ))}
@@ -99,7 +113,7 @@ function Home() {
                 className="h-11 w-full rounded-sm border border-border bg-surface pr-3 pl-11 text-fg placeholder:text-muted focus:border-accent focus:outline-none" />
             </label>
             <div className="mb-4 flex items-baseline justify-between gap-4">
-              <h2 className="font-display text-2xl uppercase">{label(category)}</h2>
+              <h2 className="flex items-center gap-3 font-display text-2xl uppercase"><CategoryIcon name={category} />{label(category)}</h2>
               <span aria-live="polite" className="text-sm text-muted">{t.modCount(shown.length)}</span>
             </div>
             <div className="card-grid">
@@ -109,6 +123,9 @@ function Home() {
           </main>
         </div>
       </div>
+      <footer className="hub-footer" aria-hidden="true">
+        <img src={`${BASE}art/fleur.webp`} alt="" className="hub-footer-fleur" />
+      </footer>
     </div>
   );
 }
@@ -126,7 +143,7 @@ function ListingCard({ item, locale }: { item: ModListing; locale: Locale }) {
         <div className="mod-preview mod-preview-empty" aria-hidden="true" />
       )}
       <div className="flex flex-1 flex-col p-5">
-        <p className="mb-1 text-sm text-khaki">{categoryName(item.category, locale)}</p>
+        <p className="mb-1 flex items-center gap-2 text-sm text-khaki"><CategoryIcon name={item.category} />{categoryName(item.category, locale)}</p>
         <h3 className="font-display text-2xl font-medium">{item.title}</h3>
         <p className="mt-3 text-muted">{summary}</p>
         <div className="mt-auto flex flex-wrap gap-3 pt-5">

@@ -21,10 +21,10 @@ export const Route = createRootRoute({
       },
     ],
     links: [
-      { rel: "icon", type: "image/png", href: `${BASE}__grok/icon-180.png` },
+      { rel: "icon", type: "image/png", href: `${BASE}favicon-fleur.png` },
       { rel: "stylesheet", href: appCss },
       ...(STATIC_PAGES ? [] : [{ rel: "manifest", href: "/__grok/manifest.webmanifest" }]),
-      { rel: "apple-touch-icon", href: `${BASE}__grok/icon-180.png` },
+      { rel: "apple-touch-icon", href: `${BASE}favicon-fleur.png` },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap",
