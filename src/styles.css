@@ -155,7 +155,7 @@
 .dl-primary:hover { background: var(--color-accent-bright); border-color: var(--color-accent-bright); }
 .dl-secondary { border: 1px solid var(--color-fg); color: var(--color-fg); }
 .dl-secondary:hover { background: var(--color-fg); color: var(--color-bg); }
-.dl-disabled { border: 1px dashed var(--color-border); color: var(--color-muted); cursor: not-allowed; font-size: 0.8rem; }
+.dl-disabled { background: #2a2826; border: 1px solid #2a2826; color: #6f6a62; cursor: not-allowed; }
 .category-button {
   display: flex;
   align-items: center;

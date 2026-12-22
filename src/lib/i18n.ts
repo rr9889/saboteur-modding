@@ -79,7 +79,7 @@ export function missingText(text: string, locale: Locale) {
 }
 
 /** Russian text for each listing, by id. Mod names stay as they are. */
-export const listingRu: Record<string, { summary: string; caution?: string; imageAlt?: string }> = {
+export const listingRu: Record<string, { summary: string; imageAlt?: string }> = {
   "weapon-wheel": {
     summary: "Удерживайте Q, чтобы открыть радиальное колесо оружия с иконками из самой игры: до 16 стволов, а с SABSE ещё и кинжал.",
     imageAlt: "Колесо оружия в игре, выбран помповый дробовик",
@@ -96,13 +96,10 @@ export const listingRu: Record<string, { summary: string; caution?: string; imag
   },
   bodydrag: {
     summary: "Оттаскивайте тела с глаз долой.",
-    caution: "Только для версии GOG. Плагин должен соответствовать исполняемому файлу, который вы запускаете.",
     imageAlt: "Шон оттаскивает тела в игре",
   },
-  face: { summary: "Исследовательские заметки о закрытии лица и маскировке для авторов модов на одежду." },
   tourism: {
     summary: "Телепортация между достопримечательностями Парижа. Требуется SABSE.",
-    caution: "Координаты достопримечательностей ещё не проверены в игре.",
   },
   scout: { summary: "Запланированный инструмент телеметрии для редактора уровней." },
 };

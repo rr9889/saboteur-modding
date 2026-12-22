@@ -29,7 +29,6 @@ export type ModListing = {
   imageAlt?: string;
   gog: Download;
   steam: Download;
-  caution?: string;
 };
 
 const SOON = { missing: "Coming soon" };
@@ -46,25 +45,21 @@ export const listings: ModListing[] = [
     license: "MIT",
     updated: "This week",
     status: "Public",
-    image: "weapon-wheel.jpg",
-    imageAlt: "The weapon wheel open in game, pump shotgun selected",
     gog: { url: "https://github.com/rr9889/WEAPONWHEEL_SABOTEUR/releases/download/v0.9.6/WeaponWheel-0.9.6.zip" },
-    steam: SOON,
+    steam: { url: "https://github.com/rr9889/WEAPONWHEEL_SABOTEUR/releases/download/v0.9.6-steam/WeaponWheel-0.9.6-Steam.zip" },
   },
   {
     id: "skipintro",
     category: "Fixes & Performance",
     title: "Skip Intro",
     summary: "Fast startup: an animated logo until the living 3D main menu is ready, about 6 seconds instead of 24.",
-    version: "1.1.0",
+    version: "1.2.2",
     lang: "C++",
     license: "MIT",
     updated: "3 weeks ago",
     status: "Public",
-    image: "skipintro.jpg",
-    imageAlt: "The Saboteur logo shown while the game starts",
-    gog: { url: "https://github.com/rr9889/SKIPINTRO_SABOTEUR/releases/download/v1.1.0/SKIPINTRO_SABOTEUR-1.1.0.zip" },
-    steam: SOON,
+    gog: { url: "https://github.com/rr9889/SKIPINTRO_SABOTEUR/releases/download/v1.2.2/SKIPINTRO_SABOTEUR-1.2.2-Steam.zip" },
+    steam: { url: "https://github.com/rr9889/SKIPINTRO_SABOTEUR/releases/download/v1.2.2/SKIPINTRO_SABOTEUR-1.2.2-Steam.zip" },
   },
   {
     id: "level-editor",
@@ -102,8 +97,6 @@ export const listings: ModListing[] = [
     license: "Other",
     updated: "Last month",
     status: "Public",
-    image: "outfit.jpg",
-    imageAlt: "Sean wearing soldier uniforms from the mod",
     gog: { url: "https://github.com/rr9889/Sean-Outfit-Swap/releases/download/v1.0.0/Sean-Outfit-Swap-1.0.0.zip" },
     steam: { missing: "Not tested on Steam" },
   },
@@ -117,24 +110,8 @@ export const listings: ModListing[] = [
     license: "MIT",
     updated: "Last month",
     status: "Public",
-    image: "bodydrag.jpg",
-    imageAlt: "Sean dragging bodies in game",
     gog: { url: "https://github.com/rr9889/BodyDrag/releases/download/v1.1.0/BodyDrag-1.1.0.zip" },
     steam: { missing: "GOG only for now" },
-    caution: "GOG build only. Match the plugin to the executable you actually run.",
-  },
-  {
-    id: "face",
-    category: "Tools & Resources",
-    title: "Face-Covering Investigation",
-    summary: "Research notes on face coverings and disguises for outfit modders.",
-    version: "2026-11-01",
-    lang: "HTML",
-    license: "Notes",
-    updated: "Last month",
-    status: "Notes",
-    gog: { url: "https://github.com/rr9889/Face-Covering-Investigation-2026-11-01" },
-    steam: { url: "https://github.com/rr9889/Face-Covering-Investigation-2026-11-01" },
   },
   {
     id: "tourism",
@@ -148,7 +125,6 @@ export const listings: ModListing[] = [
     status: "Fake-host green",
     gog: UNRELEASED,
     steam: UNRELEASED,
-    caution: "Landmark coordinates are not live-verified yet.",
   },
   {
     id: "scout",

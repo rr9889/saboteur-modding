@@ -116,7 +116,6 @@ function Home() {
 function ListingCard({ item, locale }: { item: ModListing; locale: Locale }) {
   const ru = locale === "ru" ? listingRu[item.id] : undefined;
   const summary = ru?.summary ?? item.summary;
-  const caution = item.caution ? (ru?.caution ?? item.caution) : undefined;
   const alt = ru?.imageAlt ?? item.imageAlt ?? item.title;
   return (
     <article className="mod-card">
@@ -124,19 +123,14 @@ function ListingCard({ item, locale }: { item: ModListing; locale: Locale }) {
         <img src={`${BASE}previews/${item.image}`} alt={alt}
           loading="lazy" className="mod-preview" />
       ) : (
-        <div className="mod-preview mod-preview-empty" role="img" aria-label={`${item.title}: no preview image yet`}>
-          <span className="font-display text-2xl uppercase">{item.title}</span>
-          <span className="text-xs tracking-widest text-muted uppercase">{ui[locale].noPreview}</span>
-        </div>
+        <div className="mod-preview mod-preview-empty" aria-hidden="true" />
       )}
       <div className="flex flex-1 flex-col p-5">
         <p className="mb-1 text-sm text-khaki">{categoryName(item.category, locale)}</p>
         <h3 className="font-display text-2xl font-medium">{item.title}</h3>
-        <p className="mt-1 text-xs tracking-wide text-muted uppercase">v{item.version} · {item.lang} · {item.license}</p>
         <p className="mt-3 text-muted">{summary}</p>
-        {caution && <p className="mt-2 text-sm text-khaki">{caution}</p>}
         <div className="mt-auto flex flex-wrap gap-3 pt-5">
-          <DownloadButton store="GOG" download={item.gog} locale={locale} primary />
+          <DownloadButton store="GOG" download={item.gog} locale={locale} />
           <DownloadButton store="Steam" download={item.steam} locale={locale} />
         </div>
       </div>
@@ -144,13 +138,11 @@ function ListingCard({ item, locale }: { item: ModListing; locale: Locale }) {
   );
 }
 
-function DownloadButton({ store, download, locale, primary = false }: {
-  store: string; download: Download; locale: Locale; primary?: boolean;
-}) {
+function DownloadButton({ store, download, locale }: { store: string; download: Download; locale: Locale }) {
+  // Available: red. Not available for this store: greyed out.
   if ("url" in download) {
     return (
-      <a href={download.url} className={primary ? "dl-button dl-primary" : "dl-button dl-secondary"}
-        target="_blank" rel="noopener noreferrer">
+      <a href={download.url} className="dl-button dl-primary" target="_blank" rel="noopener noreferrer">
         <DownloadIcon className="size-4" aria-hidden />
         {store}
       </a>
@@ -158,7 +150,8 @@ function DownloadButton({ store, download, locale, primary = false }: {
   }
   return (
     <span className="dl-button dl-disabled" aria-disabled="true" title={missingText(download.missing, locale)}>
-      {store}: {missingText(download.missing, locale)}
+      <DownloadIcon className="size-4" aria-hidden />
+      {store}
     </span>
   );
 }
