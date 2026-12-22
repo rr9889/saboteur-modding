@@ -4,6 +4,7 @@ import { ChevronDown, Download as DownloadIcon, Plus, Search } from "lucide-reac
 import { categories, listings, type Category, type Download, type ModListing } from "@/data/mods";
 import { categoryName, listingRu, missingText, ui, type Locale } from "@/lib/i18n";
 import { RequestForm } from "@/components/request-form";
+import { ModDetails } from "@/components/mod-details";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -142,33 +143,47 @@ function Home() {
   );
 }
 
+function Downloads({ item, locale }: { item: ModListing; locale: Locale }) {
+  if (item.download) return <DownloadButton store={locale === "ru" ? "Скачать" : "Download"} download={item.download} locale={locale} />;
+  return (
+    <>
+      {item.gog && <DownloadButton store="GOG" download={item.gog} locale={locale} />}
+      {item.steam && <DownloadButton store="Steam" download={item.steam} locale={locale} />}
+    </>
+  );
+}
+
 function ListingCard({ item, locale }: { item: ModListing; locale: Locale }) {
+  const [open, setOpen] = useState(false);
   const ru = locale === "ru" ? listingRu[item.id] : undefined;
   const summary = ru?.summary ?? item.summary;
-  const alt = ru?.imageAlt ?? item.imageAlt ?? item.title;
   return (
-    <article className="mod-card">
-      {item.image ? (
-        <img src={`${BASE}previews/${item.image}`} alt={alt}
-          loading="lazy" className="mod-preview" />
-      ) : (
-        <div className="mod-preview mod-preview-empty" aria-hidden="true" />
-      )}
+    <article className="mod-card"
+      onClick={(event) => { if (!(event.target as HTMLElement).closest("a, button, [aria-disabled]")) setOpen(true); }}>
+      <div className="mod-preview mod-preview-empty" aria-hidden="true" />
       <div className="flex flex-1 flex-col p-5">
         <p className="mb-1 flex items-center gap-2 text-sm text-khaki"><CategoryIcon name={item.category} />{categoryName(item.category, locale)}</p>
-        <h3 className="font-display text-2xl font-medium">{item.title}</h3>
+        <h3 className="font-display text-2xl font-medium">
+          <button type="button" className="card-title-button" onClick={() => setOpen(true)} aria-haspopup="dialog">{item.title}</button>
+        </h3>
         <p className="mt-3 text-muted">{summary}</p>
         <div className="mt-auto flex flex-wrap gap-3 pt-5">
-          <DownloadButton store="GOG" download={item.gog} locale={locale} />
-          <DownloadButton store="Steam" download={item.steam} locale={locale} />
+          <Downloads item={item} locale={locale} />
         </div>
       </div>
+      {open && (
+        // Keep clicks inside the window from reaching the card underneath.
+        <div onClick={(event) => event.stopPropagation()} className="cursor-auto">
+          <ModDetails item={item} locale={locale} onClose={() => setOpen(false)}
+            downloads={<Downloads item={item} locale={locale} />} />
+        </div>
+      )}
     </article>
   );
 }
 
 function DownloadButton({ store, download, locale }: { store: string; download: Download; locale: Locale }) {
-  // Available: red. Not available for this store: greyed out.
+  // Available: red. Not available: greyed out.
   if ("url" in download) {
     return (
       <a href={download.url} className="dl-button dl-primary" target="_blank" rel="noopener noreferrer">
