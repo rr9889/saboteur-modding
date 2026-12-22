@@ -144,12 +144,12 @@ function Home() {
                 className="h-11 w-full rounded-sm border border-border bg-surface pr-3 pl-11 text-fg placeholder:text-muted focus:border-accent focus:outline-none" />
             </label>
             <div className="mb-4 flex items-baseline justify-between gap-4">
-              <h2 className="flex items-center gap-3 font-display text-2xl uppercase"><CategoryIcon name={category} />{label(category)}</h2>
+              <h2 className="brush-heading flex items-center gap-3 font-display text-2xl uppercase"><CategoryIcon name={category} />{label(category)}</h2>
               <span aria-live="polite" className="text-sm text-muted">{t.modCount(shown.length)}</span>
             </div>
             <div className="card-grid">
               {shown.length ? shown.map((item) => <ListingCard key={item.id} item={item} locale={locale} onOpen={() => openDetails(item.id)} />)
-                : <p className="border border-border bg-surface p-6 text-muted">{t.noMods}</p>}
+                : <p className="no-mods"><img src={`${BASE}art/alert.webp`} alt="" aria-hidden="true" />{t.noMods}</p>}
             </div>
           </main>
         </div>

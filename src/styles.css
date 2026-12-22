@@ -272,3 +272,45 @@ img.category-icon[src$="fleur.webp"] { filter: drop-shadow(0 0 6px rgb(208 22 22
 .details-releases span { color: var(--color-muted); }
 .details-copy { display: inline-flex; flex-shrink: 0; align-items: center; gap: 0.35rem; min-height: 36px; padding: 0.3rem 0.7rem; border: 1px solid var(--color-border); border-radius: var(--radius); font-size: 0.8rem; color: var(--color-muted); }
 .details-copy:hover { color: var(--color-fg); border-color: var(--color-accent); }
+/* Game UI art, used the way the game uses it. */
+/* Options-menu brush stroke behind the selected category (lighter on hover). */
+.category-button { position: relative; isolation: isolate; border-left: 0; }
+.category-button::before {
+  content: ""; position: absolute; inset: 2px -4px; z-index: -1; opacity: 0;
+  background: url("/art/brush.webp") left center / 100% 100% no-repeat;
+  transition: opacity 160ms ease;
+}
+.category-button:hover { background: transparent; }
+.category-button:hover::before { opacity: 0.5; }
+.category-active { background: transparent; color: #fff; }
+.category-active::before { opacity: 1; }
+.category-active .text-muted { color: rgb(255 255 255 / 0.75); }
+/* Mission-title ink underline under section headings. */
+.brush-heading { padding-bottom: 0.85rem; background: url("/art/underline.webp") left bottom / 13rem auto no-repeat; }
+/* Request a Mod: a parchment dossier with a lipstick kiss, like the game's message notes. */
+.paper-panel {
+  position: relative; color: #24180c; border: 0; border-radius: 2px; padding: 2.4rem 3rem 3.4rem;
+  background: url("/art/paper.webp") center / 100% 100% no-repeat, #d9c49a;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.7);
+}
+.paper-panel::after {
+  content: ""; position: absolute; top: 1.1rem; right: 3.6rem; width: 5.5rem; height: 3.2rem; pointer-events: none;
+  background: url("/art/kiss.webp") center / contain no-repeat; transform: rotate(-12deg); opacity: 0.85;
+}
+.paper-panel h2 { color: #1b1209; }
+.paper-panel .paper-muted, .paper-panel p { color: #4a3826; }
+.paper-panel .paper-close { color: #4a3826; }
+.paper-panel .paper-close:hover { color: var(--color-accent); }
+.paper-panel .field > span { color: #6e1a0e; font-family: var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.8rem; }
+.paper-panel .field input, .paper-panel .field select, .paper-panel .field textarea {
+  background: rgb(255 248 230 / 0.55); border: 1px solid rgb(90 62 30 / 0.45); color: #1b1209;
+}
+.paper-panel .field select option { background: #efe3c8; color: #1b1209; }
+.paper-panel .field input:focus, .paper-panel .field select:focus, .paper-panel .field textarea:focus { border-color: var(--color-accent); background: rgb(255 250 238 / 0.8); }
+.paper-panel .dl-secondary { border-color: #4a3826; color: #24180c; }
+.paper-panel .dl-secondary:hover { background: #24180c; color: #efe3c8; }
+.paper-panel :focus-visible { outline-color: var(--color-accent); }
+.paper-stamp { width: 9rem; height: auto; margin: 0 0 0.75rem; transform: rotate(-8deg); opacity: 0.9; }
+/* Empty search: the game's red alert mark. */
+.no-mods { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-muted); }
+.no-mods img { width: 2rem; height: auto; }

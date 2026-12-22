@@ -123,21 +123,22 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
 
   return (
     <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="request-title" className="modal-panel">
+      <div role="dialog" aria-modal="true" aria-labelledby="request-title" className="modal-panel paper-panel">
         <div className="flex items-start justify-between gap-4">
           <h2 id="request-title" className="font-display text-2xl uppercase">{t.title}</h2>
-          <button type="button" onClick={onClose} aria-label={t.close} className="grid size-11 place-items-center text-muted hover:text-fg">
+          <button type="button" onClick={onClose} aria-label={t.close} className="paper-close grid size-11 place-items-center">
             <X className="size-5" aria-hidden />
           </button>
         </div>
         {state === "sent" || state === "mailed" ? (
           <div className="mt-4">
+            {state === "sent" && <img src={`${import.meta.env.BASE_URL}art/stamp.webp`} alt="" aria-hidden="true" className="paper-stamp" />}
             <p>{state === "sent" ? t.thanks : t.mailOpened}</p>
             <button type="button" onClick={onClose} className="request-button mt-6">{t.close}</button>
           </div>
         ) : (
           <form onSubmit={submit}>
-            <p className="mt-2 text-sm text-muted">{t.intro}</p>
+            <p className="mt-2 text-sm paper-muted">{t.intro}</p>
             <label className="field"><span>{t.modName} *</span>
               <input ref={first} name="mod_name" required maxLength={120} />
             </label>
