@@ -39,7 +39,7 @@ export const listings: ModListing[] = [
     id: "weapon-wheel",
     category: "Weapons & Combat",
     title: "Weapon Wheel",
-    summary: "Hold Q for a radial weapon wheel with the game's own icons, up to 16 guns, plus a dagger with SABSE.",
+    summary: "Hold Q for a radial weapon wheel with the game's own icons, up to 16 guns, plus a dagger with Saboteur Script Extender.",
     version: "0.9.6",
     lang: "Rust",
     license: "MIT",
@@ -51,7 +51,7 @@ export const listings: ModListing[] = [
   {
     id: "skipintro",
     category: "Fixes & Performance",
-    title: "Skip Intro",
+    title: "Skip Intro & Fast Startup",
     summary: "Fast startup: an animated logo until the living 3D main menu is ready, about 6 seconds instead of 24.",
     version: "1.2.2",
     lang: "C++",
@@ -90,7 +90,7 @@ export const listings: ModListing[] = [
   {
     id: "sabse",
     category: "Tools & Resources",
-    title: "SABSE",
+    title: "Saboteur Script Extender",
     summary: "Script extender with Lua mods and native plugins.",
     version: "1.0.0",
     lang: "Rust",
@@ -103,7 +103,7 @@ export const listings: ModListing[] = [
   {
     id: "outfit",
     category: "Characters & Clothing",
-    title: "Sean-Outfit-Swap",
+    title: "Soldier Uniform Disguises",
     summary: "Replaces Sean’s disguises with the soldier's real uniform: tunic, collar, tie and gear.",
     version: "1.0.0",
     lang: "Python",
@@ -116,7 +116,7 @@ export const listings: ModListing[] = [
   {
     id: "bodydrag",
     category: "Gameplay & Overhauls",
-    title: "BodyDrag",
+    title: "Body Dragging",
     summary: "Drag bodies out of sight.",
     version: "1.1.0",
     lang: "Rust",
@@ -129,8 +129,8 @@ export const listings: ModListing[] = [
   {
     id: "tourism",
     category: "Cheats & Saves",
-    title: "Paris Tourism Mode",
-    summary: "Teleport between Paris landmarks. Requires SABSE.",
+    title: "Paris Landmark Teleport",
+    summary: "Teleport between Paris landmarks. Requires Saboteur Script Extender.",
     version: "v1",
     lang: "Lua",
     license: "Workshop",
@@ -142,7 +142,7 @@ export const listings: ModListing[] = [
   {
     id: "scout",
     category: "Tools & Resources",
-    title: "sab_scout",
+    title: "Level Editor Telemetry Scout",
     summary: "Planned telemetry tool for the level editor.",
     version: "phase 1",
     lang: "Rust",

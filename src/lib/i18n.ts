@@ -82,7 +82,7 @@ export function missingText(text: string, locale: Locale) {
 /** Russian text for each listing, by id. Mod names stay as they are. */
 export const listingRu: Record<string, { summary: string; imageAlt?: string }> = {
   "weapon-wheel": {
-    summary: "Удерживайте Q, чтобы открыть радиальное колесо оружия с иконками из самой игры: до 16 стволов, а с SABSE ещё и кинжал.",
+    summary: "Удерживайте Q, чтобы открыть радиальное колесо оружия с иконками из самой игры: до 16 стволов, а с Saboteur Script Extender ещё и кинжал.",
     imageAlt: "Колесо оружия в игре, выбран помповый дробовик",
   },
   skipintro: {
@@ -101,7 +101,7 @@ export const listingRu: Record<string, { summary: string; imageAlt?: string }> =
     imageAlt: "Шон оттаскивает тела в игре",
   },
   tourism: {
-    summary: "Телепортация между достопримечательностями Парижа. Требуется SABSE.",
+    summary: "Телепортация между достопримечательностями Парижа. Требуется Saboteur Script Extender.",
   },
   scout: { summary: "Запланированный инструмент телеметрии для редактора уровней." },
 };
