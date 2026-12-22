@@ -16,7 +16,6 @@ const text = {
     title: "Request a Mod",
     intro: "Tell us which mod you would like to see listed. Your request is sent by email.",
     modName: "Mod name",
-    link: "Link (Nexus, ModDB, GitHub...)",
     version: "Game version",
     both: "Both",
     details: "What it does / why it should be added",
@@ -33,7 +32,6 @@ const text = {
     title: "Предложить мод",
     intro: "Расскажите, какой мод вы хотите видеть в списке. Запрос будет отправлен по электронной почте.",
     modName: "Название мода",
-    link: "Ссылка (Nexus, ModDB, GitHub...)",
     version: "Версия игры",
     both: "Обе",
     details: "Что делает мод и почему его стоит добавить",
@@ -64,7 +62,6 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
     const subject = `Saboteur Modding - mod request: ${String(data.mod_name ?? "")}`;
     const body = [
       `Mod name: ${data.mod_name ?? ""}`,
-      `Link: ${data.link ?? ""}`,
       `Game version: ${data.game_version ?? ""}`,
       `Details: ${data.details ?? ""}`,
       `Reply to: ${data.email ?? ""}`,
@@ -88,7 +85,7 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
           body: JSON.stringify({
             _subject: `Saboteur Modding - mod request: ${String(data.mod_name ?? "")}`,
             _template: "table",
-            mod_name: data.mod_name, link: data.link, game_version: data.game_version,
+            mod_name: data.mod_name, game_version: data.game_version,
             details: data.details, email: data.email, language: locale,
           }),
         });
@@ -110,7 +107,6 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
           subject: `Saboteur Modding - mod request: ${String(data.mod_name ?? "")}`,
           from_name: "Saboteur Modding",
           mod_name: data.mod_name,
-          link: data.link,
           game_version: data.game_version,
           details: data.details,
           email: data.email,
@@ -144,9 +140,6 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
             <p className="mt-2 text-sm text-muted">{t.intro}</p>
             <label className="field"><span>{t.modName} *</span>
               <input ref={first} name="mod_name" required maxLength={120} />
-            </label>
-            <label className="field"><span>{t.link}</span>
-              <input name="link" type="url" maxLength={300} placeholder="https://" />
             </label>
             <label className="field"><span>{t.version}</span>
               <select name="game_version" defaultValue="GOG">
