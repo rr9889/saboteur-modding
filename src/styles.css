@@ -295,7 +295,7 @@ img.category-icon[src$="fleur.webp"] { filter: drop-shadow(0 0 6px rgb(208 22 22
 }
 .paper-panel::after {
   content: ""; position: absolute; top: 1rem; right: 6.4rem; width: 5.5rem; height: 3.2rem; pointer-events: none;
-  background: url("/art/kiss.webp") center / contain no-repeat; transform: rotate(-12deg); opacity: 0.85;
+  background: url("/art/kiss.webp") center / contain no-repeat; transform: rotate(-12deg); opacity: 0.7; filter: saturate(0.7);
 }
 .paper-panel h2 { color: #1b1209; padding-left: 0.4rem; }
 .paper-panel form > p:first-child { margin-top: 1.6rem; }
@@ -304,10 +304,10 @@ img.category-icon[src$="fleur.webp"] { filter: drop-shadow(0 0 6px rgb(208 22 22
 .paper-panel .paper-close:hover { color: var(--color-accent); }
 .paper-panel .field > span { color: #6e1a0e; font-family: var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.8rem; }
 .paper-panel .field input, .paper-panel .field select, .paper-panel .field textarea {
-  background: rgb(255 248 230 / 0.55); border: 1px solid rgb(90 62 30 / 0.45); color: #1b1209;
+  background: rgb(236 224 196 / 0.38); border: 1px solid rgb(80 58 32 / 0.45); color: #1b1209;
 }
 .paper-panel .field select option { background: #efe3c8; color: #1b1209; }
-.paper-panel .field input:focus, .paper-panel .field select:focus, .paper-panel .field textarea:focus { border-color: var(--color-accent); background: rgb(255 250 238 / 0.8); }
+.paper-panel .field input:focus, .paper-panel .field select:focus, .paper-panel .field textarea:focus { border-color: var(--color-accent); background: rgb(240 230 205 / 0.6); }
 .paper-panel .dl-secondary { border-color: #4a3826; color: #24180c; }
 .paper-panel .dl-secondary:hover { background: #24180c; color: #efe3c8; }
 .paper-panel :focus-visible { outline-color: var(--color-accent); }
