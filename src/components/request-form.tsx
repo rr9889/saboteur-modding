@@ -18,7 +18,7 @@ const text = {
     details: "What it does / why it should be added",
     email: "Your email (optional, for a reply)",
     send: "Send request",
-    sending: "Sending...",
+    sending: "Sending... (can take up to a minute)",
     cancel: "Cancel",
     close: "Close",
     thanks: "Thank you! Your request was sent.",
@@ -33,7 +33,7 @@ const text = {
     details: "Что делает мод и почему его стоит добавить",
     email: "Ваш email (необязательно, для ответа)",
     send: "Отправить запрос",
-    sending: "Отправка...",
+    sending: "Отправка... (может занять до минуты)",
     cancel: "Отмена",
     close: "Закрыть",
     thanks: "Спасибо! Ваш запрос отправлен.",
@@ -66,11 +66,11 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
   }
 
   async function viaFormSubmit(fields: Record<string, unknown>) {
-    // FormSubmit can take 20+ seconds to answer even when the email goes through.
+    // FormSubmit can take 30+ seconds to answer even when the email goes through.
     const res = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_ALIAS}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      signal: AbortSignal.timeout(30000),
+      signal: AbortSignal.timeout(60000),
       body: JSON.stringify({ _template: "table", _captcha: "false", _subject: fields.subject, ...fields }),
     });
     const json = (await res.json().catch(() => ({}))) as { success?: string | boolean };
