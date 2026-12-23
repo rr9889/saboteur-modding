@@ -106,7 +106,7 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
         </div>
         {state === "sent" ? (
           <div className="mt-4">
-            <img src={`${import.meta.env.BASE_URL}art/stamp.webp`} alt="" aria-hidden="true" className="paper-stamp" />
+            <img src={`${import.meta.env.BASE_URL}art/stamp.webp`} alt="" aria-hidden="true" className="paper-stamp" width={205} height={139} />
             <p>{t.thanks}</p>
             <button type="button" onClick={onClose} className="request-button mt-6">{t.close}</button>
           </div>
