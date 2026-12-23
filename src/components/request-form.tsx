@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 
-// The site is static (GitHub Pages), so a relay service delivers requests by email.
-// WEB3FORMS_KEY: free access key from https://web3forms.com for REQUEST_EMAIL (paste it here, it is meant to be public).
-// Without a key, or if the relay fails, Send opens the visitor's email app with the request filled in.
-const REQUEST_EMAIL = "reeserayven98@gmail.com";
+// The site is static (GitHub Pages), so a relay service delivers requests by email, in the background:
+// the visitor never leaves the page and no email app opens.
+// WEB3FORMS_KEY: free access key from https://web3forms.com for reeserayven98@gmail.com (public by design).
+// FORMSUBMIT_ALIAS: second relay, tried when Web3Forms is not set up or does not answer.
 const WEB3FORMS_KEY = "";
-// FormSubmit alias for REQUEST_EMAIL (from its activation email), so the address is not used as the endpoint.
 const FORMSUBMIT_ALIAS = "a819b082882b2fbcad4441b189991e6c";
-const ENDPOINT = "https://api.web3forms.com/submit";
 
 const text = {
   en: {
@@ -24,8 +22,7 @@ const text = {
     cancel: "Cancel",
     close: "Close",
     thanks: "Thank you! Your request was sent.",
-    mailOpened: "Your email app should open with the request filled in. Press Send there to finish.",
-    failed: "The request could not be sent. You can email it instead:",
+    failed: "The request could not be sent right now. Please try again in a minute.",
   },
   ru: {
     title: "Предложить мод",
@@ -40,14 +37,13 @@ const text = {
     cancel: "Отмена",
     close: "Закрыть",
     thanks: "Спасибо! Ваш запрос отправлен.",
-    mailOpened: "Должно открыться ваше почтовое приложение с заполненным запросом. Нажмите там «Отправить».",
-    failed: "Не удалось отправить запрос. Вы можете написать на почту:",
+    failed: "Сейчас не удалось отправить запрос. Попробуйте ещё раз через минуту.",
   },
 } as const;
 
 export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () => void }) {
   const t = text[locale];
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "mailed" | "failed">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const first = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -57,16 +53,28 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  function openMail(data: Record<string, FormDataEntryValue>) {
-    const subject = `Saboteur Modding - mod request: ${String(data.mod_name ?? "")}`;
-    const body = [
-      `Mod name: ${data.mod_name ?? ""}`,
-      `Game version: ${data.game_version ?? ""}`,
-      `Details: ${data.details ?? ""}`,
-      `Reply to: ${data.email ?? ""}`,
-    ].join("\n");
-    window.location.href = `mailto:${REQUEST_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setState("mailed");
+  async function viaWeb3Forms(fields: Record<string, unknown>) {
+    if (!WEB3FORMS_KEY) return false;
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      signal: AbortSignal.timeout(12000),
+      body: JSON.stringify({ access_key: WEB3FORMS_KEY, from_name: "Saboteur Modding", ...fields }),
+    });
+    const json = (await res.json().catch(() => ({}))) as { success?: boolean };
+    return res.ok && json.success === true;
+  }
+
+  async function viaFormSubmit(fields: Record<string, unknown>) {
+    // FormSubmit can take 20+ seconds to answer even when the email goes through.
+    const res = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_ALIAS}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      signal: AbortSignal.timeout(30000),
+      body: JSON.stringify({ _template: "table", _captcha: "false", _subject: fields.subject, ...fields }),
+    });
+    const json = (await res.json().catch(() => ({}))) as { success?: string | boolean };
+    return res.ok && String(json.success) === "true";
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -74,50 +82,17 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
     const data = Object.fromEntries(new FormData(event.currentTarget).entries());
     if (data._honey) return; // bots fill the hidden field
     setState("sending");
-    if (!WEB3FORMS_KEY) {
-      // FormSubmit: no key needed; the first request sends REQUEST_EMAIL a one-time activation link.
+    const fields = {
+      subject: `Saboteur Modding - mod request: ${String(data.mod_name ?? "")}`,
+      mod_name: data.mod_name, game_version: data.game_version,
+      details: data.details, email: data.email, language: locale,
+    };
+    for (const relay of [viaWeb3Forms, viaFormSubmit]) {
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_ALIAS}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          signal: AbortSignal.timeout(12000),
-          body: JSON.stringify({
-            _subject: `Saboteur Modding - mod request: ${String(data.mod_name ?? "")}`,
-            _template: "table",
-            mod_name: data.mod_name, game_version: data.game_version,
-            details: data.details, email: data.email, language: locale,
-          }),
-        });
-        const json = (await res.json().catch(() => ({}))) as { success?: string | boolean };
-        if (res.ok && String(json.success) === "true") setState("sent");
-        else openMail(data);
-      } catch {
-        openMail(data);
-      }
-      return;
+        if (await relay(fields)) { setState("sent"); return; }
+      } catch { /* try the next relay */ }
     }
-    try {
-      const res = await fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        signal: AbortSignal.timeout(12000),
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `Saboteur Modding - mod request: ${String(data.mod_name ?? "")}`,
-          from_name: "Saboteur Modding",
-          mod_name: data.mod_name,
-          game_version: data.game_version,
-          details: data.details,
-          email: data.email,
-          language: locale,
-        }),
-      });
-      const json = (await res.json().catch(() => ({}))) as { success?: boolean };
-      if (res.ok && json.success) setState("sent");
-      else openMail(data);
-    } catch {
-      openMail(data);
-    }
+    setState("failed");
   }
 
   return (
@@ -129,10 +104,10 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
             <img src={`${import.meta.env.BASE_URL}art/close-x.webp`} alt="" aria-hidden="true" className="paper-close-x" />
           </button>
         </div>
-        {state === "sent" || state === "mailed" ? (
+        {state === "sent" ? (
           <div className="mt-4">
-            {state === "sent" && <img src={`${import.meta.env.BASE_URL}art/stamp.webp`} alt="" aria-hidden="true" className="paper-stamp" />}
-            <p>{state === "sent" ? t.thanks : t.mailOpened}</p>
+            <img src={`${import.meta.env.BASE_URL}art/stamp.webp`} alt="" aria-hidden="true" className="paper-stamp" />
+            <p>{t.thanks}</p>
             <button type="button" onClick={onClose} className="request-button mt-6">{t.close}</button>
           </div>
         ) : (
@@ -157,7 +132,7 @@ export function RequestForm({ locale, onClose }: { locale: Locale; onClose: () =
             <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
             {state === "failed" && (
               <p role="alert" className="mt-4 text-sm text-khaki">
-                {t.failed} <a className="underline" href={`mailto:${REQUEST_EMAIL}?subject=${encodeURIComponent("Mod request")}`}>{REQUEST_EMAIL}</a>
+                {t.failed}
               </p>
             )}
             <div className="mt-6 flex flex-wrap gap-3">
