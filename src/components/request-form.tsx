@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
 // the visitor never leaves the page and no email app opens.
 // WEB3FORMS_KEY: free access key from https://web3forms.com for reeserayven98@gmail.com (public by design).
 // FORMSUBMIT_ALIAS: second relay, tried when Web3Forms is not set up or does not answer.
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "cc86b1d7-caef-4475-93b4-998c76a07c6a";
 const FORMSUBMIT_ALIAS = "a819b082882b2fbcad4441b189991e6c";
 
 const text = {
